@@ -1,0 +1,19 @@
+{
+  "name": "Bintang Belajar - Game Edukasi Anak",
+  "short_name": "Bintang Belajar",
+  "description": "Aplikasi game belajar membaca, menulis, mengenal huruf, angka, berhitung, dan coding untuk anak usia 2,5 dan 5,5 tahun.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF7",
+  "theme_color": "#0EA5E9",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

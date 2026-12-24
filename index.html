@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Bintang Belajar - Game edukasi anak usia 2,5 dan 5,5 tahun untuk belajar huruf, angka, menulis, membaca, berhitung, dan coding." />
+  <title>Bintang Belajar - Game Edukasi Anak</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button class="btn-3d btn-icon hidden" id="btn-home" aria-label="Kembali ke Beranda">🏠</button>
+        <div class="brand-pill" id="brand-pill">
+          <span class="brand-star">🌟</span>
+          <span class="brand-title">Bintang Belajar</span>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="stat-pill star-pill" id="btn-open-stickers" role="button" tabindex="0" title="Koleksi Stiker">
+          <span>⭐</span>
+          <span id="star-count">0</span>
+        </div>
+        <button class="btn-3d btn-icon" id="btn-mute" aria-label="Suara">🔊</button>
+        <button class="btn-3d btn-icon" id="btn-parent" aria-label="Pengaturan Orang Tua">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main View Area -->
+    <main class="main-content" id="main-content">
+      <!-- Home Screen -->
+      <section id="screen-home" class="screen active">
+        <div class="profile-switcher" id="profile-switcher">
+          <button class="profile-card active" data-profile="adik" id="card-adik">
+            <span class="profile-avatar">🐰</span>
+            <div class="profile-info">
+              <strong id="name-adik">Adik</strong>
+              <span>2,5 Tahun • Mode Balita</span>
+            </div>
+          </button>
+          <button class="profile-card" data-profile="kakak" id="card-kakak">
+            <span class="profile-avatar">🦁</span>
+            <div class="profile-info">
+              <strong id="name-kakak">Kakak</strong>
+              <span>5,5 Tahun • Mode Prasekolah</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="hero-banner" id="hero-banner">
+          <div class="hero-mascot" id="hero-mascot">🐰</div>
+          <div class="hero-text">
+            <h1 id="hero-greeting">Halo Adik! Ayo Main!</h1>
+            <p id="hero-sub">Pilih permainan seru di bawah ini ya!</p>
+          </div>
+        </div>
+
+        <div class="subjects-grid" id="subjects-grid">
+          <button class="btn-3d subject-card subj-huruf" data-subject="huruf">
+            <span class="subj-icon">🔤</span>
+            <span class="subj-name">Mengenal Huruf</span>
+            <span class="subj-desc">A sampai Z & Suara</span>
+          </button>
+
+          <button class="btn-3d subject-card subj-angka" data-subject="angka">
+            <span class="subj-icon">🔢</span>
+            <span class="subj-name">Mengenal Angka</span>
+            <span class="subj-desc">Hitung & Urutan</span>
+          </button>
+
+          <button class="btn-3d subject-card subj-menulis" data-subject="menulis">
+            <span class="subj-icon">✏️</span>
+            <span class="subj-name">Belajar Menulis</span>
+            <span class="subj-desc">Tebalkan & Gambar</span>
+          </button>
+
+          <button class="btn-3d subject-card subj-membaca" data-subject="membaca">
+            <span class="subj-icon">📖</span>
+            <span class="subj-name">Belajar Membaca</span>
+            <span class="subj-desc">Kata & Suku Kata</span>
+          </button>
+
+          <button class="btn-3d subject-card subj-berhitung" data-subject="berhitung">
+            <span class="subj-icon">🧮</span>
+            <span class="subj-name">Berhitung Seru</span>
+            <span class="subj-desc">Tambah & Kurang</span>
+          </button>
+
+          <button class="btn-3d subject-card subj-coding" data-subject="coding">
+            <span class="subj-icon">🤖</span>
+            <span class="subj-name">Coding Anak</span>
+            <span class="subj-desc">Logika & Labirin</span>
+          </button>
+        </div>
+
+        <div class="home-footer-actions">
+          <button class="btn-3d btn-sticker-shelf" id="btn-sticker-album">
+            <span>🏆 Koleksi Stiker</span>
+            <span class="badge-count" id="sticker-badge">1/12</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Game Screen -->
+      <section id="screen-game" class="screen">
+        <div class="game-subheader">
+          <span class="game-badge" id="game-subject-badge">Mengenal Huruf</span>
+          <span class="streak-badge" id="game-streak-badge">🔥 0</span>
+        </div>
+        <div id="game-stage" class="game-stage"></div>
+      </section>
+
+      <!-- Sticker Album Screen -->
+      <section id="screen-stickers" class="screen">
+        <div class="section-header">
+          <h2>🏆 Album Stiker Pintar</h2>
+          <p>Kumpulkan bintang ⭐ untuk membuka semua stiker lucu!</p>
+        </div>
+        <div class="stickers-grid" id="stickers-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast for New Sticker -->
+  <div class="toast-banner hidden" id="sticker-toast">
+    <span class="toast-emoji" id="toast-emoji">🌟</span>
+    <div>
+      <strong>Stiker Baru Terbuka!</strong>
+      <div id="toast-text">Bintang Emas</div>
+    </div>
+  </div>
+
+  <!-- Parent Settings Modal -->
+  <div class="modal-backdrop hidden" id="parent-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ Area Orang Tua</h3>
+        <button class="btn-close" id="btn-close-modal">✕</button>
+      </div>
+
+      <!-- Math Gate -->
+      <div id="parent-gate">
+        <p class="gate-desc">Jawab pertanyaan ini untuk masuk ke pengaturan:</p>
+        <div class="gate-question" id="gate-question">4 + 5 = ?</div>
+        <input type="number" inputmode="numeric" id="gate-input" class="input-field" placeholder="Ketik jawaban..." />
+        <button class="btn-3d btn-success full-width" id="btn-gate-submit">Masuk</button>
+      </div>
+
+      <!-- Settings Content -->
+      <div id="parent-settings-body" class="hidden">
+        <div class="settings-section">
+          <h4>👤 Nama Profil Anak</h4>
+          <div class="input-row">
+            <label>Adik (2,5 Thn)</label>
+            <input type="text" id="input-name-adik" class="input-field" maxlength="20" />
+          </div>
+          <div class="input-row">
+            <label>Kakak (5,5 Thn)</label>
+            <input type="text" id="input-name-kakak" class="input-field" maxlength="20" />
+          </div>
+          <button class="btn-3d btn-primary btn-small" id="btn-save-names">Simpan Nama</button>
+        </div>
+
+        <div class="settings-section">
+          <h4>📊 Statistik Belajar (<span id="stats-profile-name">Adik</span>)</h4>
+          <div id="stats-list" class="stats-list"></div>
+        </div>
+
+        <div class="settings-section">
+          <h4>☁️ Sinkronisasi Supabase (Opsional)</h4>
+          <p class="help-text">Kosongkan jika hanya memakai penyimpanan lokal perangkat. Jalankan <code>supabase_schema.sql</code> di proyek Supabase Anda.</p>
+          <input type="url" id="input-sb-url" class="input-field" placeholder="https://xxxx.supabase.co" />
+          <input type="password" id="input-sb-key" class="input-field" placeholder="Supabase Anon Key" />
+          <div class="btn-row">
+            <button class="btn-3d btn-secondary btn-small" id="btn-sb-test">🔌 Tes & Simpan</button>
+            <button class="btn-3d btn-primary btn-small" id="btn-sb-sync">☁️ Sinkron Sekarang</button>
+          </div>
+          <div id="sb-status" class="sb-status"></div>
+        </div>
+
+        <div class="settings-section danger-zone">
+          <button class="btn-3d btn-danger btn-small" id="btn-reset-profile">🗑️ Reset Progres Profil Aktif</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
