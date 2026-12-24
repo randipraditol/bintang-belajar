@@ -7,7 +7,7 @@
 create table if not exists public.kid_profiles (
   id text primary key,
   name text not null,
-  age_mode text not null check (age_mode in ('toddler', 'preschool')),
+  age_mode text not null check (age_mode in ('age_1_2', 'age_3_4', 'age_4_5', 'age_6_7', 'age_8_9', 'age_10_plus')),
   avatar text not null default '🐰',
   stars integer not null default 0,
   streak integer not null default 0,
@@ -30,7 +30,7 @@ create table if not exists public.learning_progress (
 -- 3. Tabel Bank Soal Kustom Orang Tua (Opsional: tambah soal sendiri)
 create table if not exists public.custom_questions (
   id uuid primary key default gen_random_uuid(),
-  age_mode text not null check (age_mode in ('toddler', 'preschool')),
+  age_mode text not null check (age_mode in ('age_1_2', 'age_3_4', 'age_4_5', 'age_6_7', 'age_8_9', 'age_10_plus')),
   subject text not null,
   prompt text not null,
   visual text,

@@ -215,6 +215,51 @@ export function renderCodingGame({ container, ageMode, onAnswer }) {
   }
 
   function render() {
+    if (level.mode === 'logic-quiz') {
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div class="coding-top">
+            <span class="level-badge">Level ${levelNum}</span>
+            <button class="btn-speak" id="btn-coding-speak">🔊</button>
+          </div>
+          <h2 class="quiz-prompt">${level.prompt}</h2>
+          <pre class="code-snippet-box">${level.visual}</pre>
+          <div class="options-grid ${level.options.length <= 2 ? 'cols-2' : 'cols-2'}">
+            ${level.options
+              .map(
+                (opt) => `
+              <button class="btn-3d btn-option" data-val="${opt}">
+                <span class="opt-main" style="font-size:1.15rem">${opt}</span>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#btn-coding-speak').addEventListener('click', () => sound.speak(level.speech));
+      container.querySelectorAll('.btn-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.val === level.answer) {
+            btn.classList.add('correct');
+            sound.playSuccess();
+            sound.speak('Logika kamu hebat!', { pitch: 1.15 });
+            onAnswer(true);
+            levelNum += 1;
+            setTimeout(loadLevel, 1100);
+          } else {
+            btn.classList.add('wrong');
+            sound.playWrong();
+            sound.speak('Coba periksa lagi logikanya!');
+            onAnswer(false);
+            setTimeout(() => btn.classList.remove('wrong'), 500);
+          }
+        });
+      });
+      return;
+    }
+
     if (level.mode === 'pattern') {
       container.innerHTML = `
         <div class="quiz-card">

@@ -1,7 +1,16 @@
-// Offline-first localStorage + Optional Supabase REST Sync
+// Offline-first localStorage + Optional Supabase REST Sync (6 Age Groups)
 
-const STORAGE_KEY = 'bintang_belajar_state_v1';
+const STORAGE_KEY = 'bintang_belajar_state_v2';
 const SUPABASE_KEY = 'bintang_belajar_supabase_v1';
+
+export const AGE_GROUPS = [
+  { id: 'age_1_2', name: '1-2 Tahun', shortLabel: '1–2 Thn', modeLabel: 'Mode Batita', avatar: '🐣', color: '#FB7185' },
+  { id: 'age_3_4', name: '3-4 Tahun', shortLabel: '3–4 Thn', modeLabel: 'Mode Balita', avatar: '🐰', color: '#38BDF8' },
+  { id: 'age_4_5', name: '4-5 Tahun', shortLabel: '4–5 Thn', modeLabel: 'Mode TK', avatar: '🦊', color: '#FBBF24' },
+  { id: 'age_6_7', name: '6-7 Tahun', shortLabel: '6–7 Thn', modeLabel: 'Mode SD Awal', avatar: '🦁', color: '#34D399' },
+  { id: 'age_8_9', name: '8-9 Tahun', shortLabel: '8–9 Thn', modeLabel: 'Mode SD', avatar: '🚀', color: '#FB923C' },
+  { id: 'age_10_plus', name: '10+ Tahun', shortLabel: '10+ Thn', modeLabel: 'Mode Jagoan', avatar: '🧠', color: '#A78BFA' }
+];
 
 export const STICKER_CATALOG = [
   { id: 'kelinci', emoji: '🐰', name: 'Kiko Kelinci', cost: 5 },
@@ -18,34 +27,30 @@ export const STICKER_CATALOG = [
   { id: 'kastil', emoji: '🏰', name: 'Istana Impian', cost: 120 }
 ];
 
-function defaultState() {
+function createProfileDefaults(group) {
   return {
-    activeProfileId: 'adik',
+    id: group.id,
+    name: group.name,
+    ageLabel: group.shortLabel,
+    modeLabel: group.modeLabel,
+    ageMode: group.id,
+    avatar: group.avatar,
+    stars: 0,
+    streak: 0,
+    stickers: ['kelinci'],
+    progress: {}
+  };
+}
+
+function defaultState() {
+  const profiles = {};
+  AGE_GROUPS.forEach((g) => {
+    profiles[g.id] = createProfileDefaults(g);
+  });
+  return {
+    activeProfileId: 'age_3_4',
     muted: false,
-    profiles: {
-      adik: {
-        id: 'adik',
-        name: 'Adik',
-        ageLabel: '2,5 Tahun',
-        ageMode: 'toddler',
-        avatar: '🐰',
-        stars: 0,
-        streak: 0,
-        stickers: ['kelinci'],
-        progress: {}
-      },
-      kakak: {
-        id: 'kakak',
-        name: 'Kakak',
-        ageLabel: '5,5 Tahun',
-        ageMode: 'preschool',
-        avatar: '🦁',
-        stars: 0,
-        streak: 0,
-        stickers: ['kelinci'],
-        progress: {}
-      }
-    }
+    profiles
   };
 }
 
@@ -61,13 +66,18 @@ class StorageManager {
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
+      const mergedProfiles = {};
+      AGE_GROUPS.forEach((g) => {
+        mergedProfiles[g.id] = {
+          ...base.profiles[g.id],
+          ...(parsed.profiles?.[g.id] || {})
+        };
+      });
       return {
         ...base,
         ...parsed,
-        profiles: {
-          adik: { ...base.profiles.adik, ...(parsed.profiles?.adik || {}) },
-          kakak: { ...base.profiles.kakak, ...(parsed.profiles?.kakak || {}) }
-        }
+        activeProfileId: mergedProfiles[parsed.activeProfileId] ? parsed.activeProfileId : base.activeProfileId,
+        profiles: mergedProfiles
       };
     } catch {
       return defaultState();
@@ -104,7 +114,7 @@ class StorageManager {
   }
 
   getActiveProfile() {
-    return this.state.profiles[this.state.activeProfileId] || this.state.profiles.adik;
+    return this.state.profiles[this.state.activeProfileId] || this.state.profiles.age_3_4;
   }
 
   setActiveProfile(profileId) {
@@ -116,7 +126,7 @@ class StorageManager {
 
   updateProfileName(profileId, name) {
     if (this.state.profiles[profileId] && name.trim()) {
-      this.state.profiles[profileId].name = name.trim().slice(0, 20);
+      this.state.profiles[profileId].name = name.trim().slice(0, 24);
       this.saveLocal();
       this.syncProfileToSupabase(this.state.profiles[profileId]);
     }
@@ -143,7 +153,6 @@ class StorageManager {
       }
       profile.stars += starsEarned;
 
-      // Check sticker unlocks
       STICKER_CATALOG.forEach((st) => {
         if (profile.stars >= st.cost && !profile.stickers.includes(st.id)) {
           profile.stickers.push(st.id);
@@ -162,10 +171,10 @@ class StorageManager {
   }
 
   resetProgress(profileId) {
-    const base = defaultState().profiles[profileId];
-    if (!base) return;
+    const group = AGE_GROUPS.find((g) => g.id === profileId);
+    if (!group) return;
     const currentName = this.state.profiles[profileId].name;
-    this.state.profiles[profileId] = { ...base, name: currentName };
+    this.state.profiles[profileId] = { ...createProfileDefaults(group), name: currentName };
     this.saveLocal();
   }
 
@@ -219,7 +228,7 @@ class StorageManager {
         })
       });
     } catch {
-      // Offline / silent fallback to localStorage
+      // Silent fallback
     }
   }
 

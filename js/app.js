@@ -1,5 +1,5 @@
 import { sound } from './audio.js';
-import { storage, STICKER_CATALOG } from './storage.js';
+import { storage, AGE_GROUPS, STICKER_CATALOG } from './storage.js';
 import { renderQuizGame } from './games/quiz.js';
 import { renderWritingGame } from './games/writing.js';
 import { renderCodingGame } from './games/coding.js';
@@ -16,7 +16,6 @@ const SUBJECT_LABELS = {
 let currentSubject = null;
 let gateAnswer = 0;
 
-// Register Service Worker for Android PWA
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -58,24 +57,44 @@ function showStickerToast(sticker) {
   setTimeout(() => $('sticker-toast').classList.add('hidden'), 3200);
 }
 
+function renderProfileSwitcher() {
+  const active = storage.getActiveProfile();
+  const switcher = $('profile-switcher');
+  switcher.innerHTML = AGE_GROUPS.map((g) => {
+    const p = storage.state.profiles[g.id];
+    const isActive = active.id === g.id;
+    return `
+      <button class="profile-card ${isActive ? 'active' : ''}" data-profile="${g.id}" id="card-${g.id}">
+        <span class="profile-avatar">${g.avatar}</span>
+        <div class="profile-info">
+          <strong>${p.name}</strong>
+          <span>${g.modeLabel}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  switcher.querySelectorAll('.profile-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      sound.playPop();
+      storage.setActiveProfile(card.dataset.profile);
+      refreshUI();
+      const p = storage.getActiveProfile();
+      sound.speak(`Halo ${p.name}! Ayo belajar bersama!`);
+    });
+  });
+}
+
 function refreshUI() {
+  renderProfileSwitcher();
   const profile = storage.getActiveProfile();
   $('star-count').textContent = profile.stars;
   $('game-streak-badge').textContent = `🔥 ${profile.streak}`;
   $('sticker-badge').textContent = `${profile.stickers.length}/${STICKER_CATALOG.length}`;
 
-  $('name-adik').textContent = storage.state.profiles.adik.name;
-  $('name-kakak').textContent = storage.state.profiles.kakak.name;
-
-  $('card-adik').classList.toggle('active', profile.id === 'adik');
-  $('card-kakak').classList.toggle('active', profile.id === 'kakak');
-
   $('hero-mascot').textContent = profile.avatar;
   $('hero-greeting').textContent = `Halo ${profile.name}! Ayo Main!`;
-  $('hero-sub').textContent =
-    profile.ageMode === 'toddler'
-      ? 'Mode Balita (2,5 Thn) • Sentuh gambar yang seru!'
-      : 'Mode Prasekolah (5,5 Thn) • Siap jadi juara?';
+  $('hero-sub').textContent = `${profile.modeLabel} • Pilih permainan seru di bawah ini!`;
 
   $('btn-mute').textContent = storage.state.muted ? '🔇' : '🔊';
   sound.setMuted(storage.state.muted);
@@ -97,7 +116,7 @@ function handleGameAnswer(isCorrect, starsEarned = 1) {
 function startSubject(subject) {
   currentSubject = subject;
   const profile = storage.getActiveProfile();
-  $('game-subject-badge').textContent = SUBJECT_LABELS[subject];
+  $('game-subject-badge').textContent = `${SUBJECT_LABELS[subject]} • ${profile.ageLabel}`;
   showScreen('screen-game');
 
   const stage = $('game-stage');
@@ -128,7 +147,6 @@ function renderStickersScreen() {
   showScreen('screen-stickers');
 }
 
-// Parent Modal Logic
 function openParentModal() {
   const a = Math.floor(Math.random() * 6) + 3;
   const b = Math.floor(Math.random() * 6) + 2;
@@ -142,8 +160,16 @@ function openParentModal() {
 
 function populateParentSettings() {
   const profile = storage.getActiveProfile();
-  $('input-name-adik').value = storage.state.profiles.adik.name;
-  $('input-name-kakak').value = storage.state.profiles.kakak.name;
+  $('parent-names-list').innerHTML = AGE_GROUPS.map((g) => {
+    const p = storage.state.profiles[g.id];
+    return `
+      <div class="input-row">
+        <label>${g.avatar} ${g.shortLabel}</label>
+        <input type="text" class="input-field parent-name-input" data-profile="${g.id}" value="${p.name}" maxlength="24" />
+      </div>
+    `;
+  }).join('');
+
   $('stats-profile-name').textContent = profile.name;
 
   const statsList = $('stats-list');
@@ -168,18 +194,6 @@ function populateParentSettings() {
 }
 
 function bindEvents() {
-  // Profile Switcher
-  document.querySelectorAll('.profile-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      sound.playPop();
-      storage.setActiveProfile(card.dataset.profile);
-      refreshUI();
-      const p = storage.getActiveProfile();
-      sound.speak(`Halo ${p.name}! Ayo belajar bersama!`);
-    });
-  });
-
-  // Subject Cards
   document.querySelectorAll('.subject-card').forEach((card) => {
     card.addEventListener('click', () => {
       sound.playPop();
@@ -187,7 +201,6 @@ function bindEvents() {
     });
   });
 
-  // Navigation
   $('btn-home').addEventListener('click', () => {
     sound.playPop();
     refreshUI();
@@ -211,7 +224,6 @@ function bindEvents() {
     if (!storage.state.muted) sound.playPop();
   });
 
-  // Parent Modal
   $('btn-parent').addEventListener('click', () => {
     sound.playPop();
     openParentModal();
@@ -236,8 +248,9 @@ function bindEvents() {
   });
 
   $('btn-save-names').addEventListener('click', () => {
-    storage.updateProfileName('adik', $('input-name-adik').value);
-    storage.updateProfileName('kakak', $('input-name-kakak').value);
+    document.querySelectorAll('.parent-name-input').forEach((input) => {
+      storage.updateProfileName(input.dataset.profile, input.value);
+    });
     sound.playSuccess();
     refreshUI();
   });

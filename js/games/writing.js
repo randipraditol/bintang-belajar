@@ -71,7 +71,7 @@ export function renderWritingGame({ container, ageMode, onAnswer }) {
     const wrapper = container.querySelector('#canvas-wrapper');
     const rect = wrapper.getBoundingClientRect();
     const size = Math.min(rect.width || 320, 380);
-    const height = ageMode === 'toddler' ? 280 : 260;
+    const height = ageMode === 'age_1_2' || ageMode === 'age_3_4' ? 280 : 260;
 
     const dpr = window.devicePixelRatio || 1;
     canvas.width = size * dpr;
@@ -118,7 +118,8 @@ export function renderWritingGame({ container, ageMode, onAnswer }) {
       }
       ctx.stroke();
     } else {
-      const fontSize = item.kind === 'word' ? 92 : 175;
+      const len = item.label.length;
+      const fontSize = item.kind === 'word' ? (len > 7 ? 52 : len > 5 ? 68 : 88) : 175;
       ctx.font = `700 ${fontSize}px Fredoka, Nunito, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -159,7 +160,7 @@ export function renderWritingGame({ container, ageMode, onAnswer }) {
 
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = ageMode === 'toddler' ? 18 : 13;
+    ctx.lineWidth = ageMode === 'age_1_2' || ageMode === 'age_3_4' ? 18 : 13;
 
     if (activeColor === 'rainbow') {
       hue = (hue + 4) % 360;

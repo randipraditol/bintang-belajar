@@ -44,6 +44,9 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
     if (currentQ.visualBigText) {
       return `<div class="visual-big-text">${currentQ.visual}</div>`;
     }
+    if (currentQ.visualReadingBox) {
+      return `<div class="visual-reading-box">${currentQ.visual}</div>`;
+    }
     if (currentQ.visualSequence) {
       return `<div class="visual-sequence">${currentQ.visual}</div>`;
     }
@@ -122,7 +125,7 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
   }
 
   function render() {
-    const isToddler = ageMode === 'toddler';
+    const isToddler = ageMode === 'age_1_2' || ageMode === 'age_3_4';
     container.innerHTML = `
       <div class="quiz-card">
         <div class="prompt-row">
