@@ -5,7 +5,7 @@ import { renderWritingGame } from './games/writing.js';
 import { renderCodingGame } from './games/coding.js';
 import { renderTesKoranGame } from './games/tes_koran.js';
 
-const STANDARD_MENUS_KIDS = [
+const MENUS_KIDS_EARLY = [
   { id: 'huruf', icon: '🔤', name: 'Mengenal Huruf', desc: 'A sampai Z & Suara' },
   { id: 'angka', icon: '🔢', name: 'Mengenal Angka', desc: 'Hitung & Urutan' },
   { id: 'menulis', icon: '✏️', name: 'Belajar Menulis', desc: 'Tebalkan & Gambar' },
@@ -14,38 +14,79 @@ const STANDARD_MENUS_KIDS = [
   { id: 'coding', icon: '🤖', name: 'Coding Anak', desc: 'Logika & Labirin' }
 ];
 
-const STANDARD_MENUS_SCHOOL = [
-  { id: 'huruf', icon: '✍️', name: 'Bahasa & Ejaan', desc: 'Tata Bahasa & EYD' },
+const MENUS_KIDS_OLDER = [
+  { id: 'huruf', icon: '✍️', name: 'Bahasa & Ejaan', desc: 'Huruf, Vokal & KBBI' },
   { id: 'angka', icon: '🔢', name: 'Bilangan & Pola', desc: 'Deret & Teori Angka' },
-  { id: 'menulis', icon: '✏️', name: 'Latihan Menulis', desc: 'Istilah & Kaligrafi' },
-  { id: 'membaca', icon: '📖', name: 'Literasi & Teks', desc: 'Pemahaman Bacaan' },
-  { id: 'berhitung', icon: '🧮', name: 'Matematika', desc: 'Aljabar & Geometri' },
-  { id: 'coding', icon: '💻', name: 'Coding & Algoritma', desc: 'Logika & Pemrograman' }
+  { id: 'menulis', icon: '✏️', name: 'Menulis Kata', desc: 'Latihan Kata & Istilah' },
+  { id: 'membaca', icon: '📖', name: 'Membaca & Cerita', desc: 'Suku Kata & Bacaan' },
+  { id: 'berhitung', icon: '🧮', name: 'Matematika Dasar', desc: 'Hitung & Aljabar Awal' },
+  { id: 'coding', icon: '💻', name: 'Coding & Logika', desc: 'Loop, Biner & Labirin' }
 ];
 
-const CPNS_MENUS = [
-  { id: 'cpns_twk', icon: '📜', name: 'SKD - TWK', desc: 'Pancasila, UUD & NKRI' },
-  { id: 'cpns_tiu', icon: '🧩', name: 'SKD - TIU', desc: 'Verbal, Numerik & Silogisme' },
-  { id: 'cpns_tkp', icon: '🤝', name: 'SKD - TKP', desc: 'Pelayanan & Profesionalisme' },
-  { id: 'cpns_skb', icon: '📋', name: 'SKB', desc: 'Manajemen ASN & BerAKHLAK' },
-  { id: 'cpns_koran', icon: '📰', name: 'Tes Koran', desc: 'Pauli / Kraepelin (60s)' },
-  { id: 'cpns_figural', icon: '🧠', name: 'Psikotes & Figural', desc: 'Rotasi, Pola & Analitis' }
-];
-
-const ALL_SUBJECT_LABELS = {
-  huruf: '🔤 Huruf & Bahasa',
-  angka: '🔢 Angka & Bilangan',
-  menulis: '✏️ Menulis',
-  membaca: '📖 Membaca & Literasi',
-  berhitung: '🧮 Berhitung & Matematika',
-  coding: '💻 Coding & Logika',
-  cpns_twk: '📜 SKD - TWK',
-  cpns_tiu: '🧩 SKD - TIU',
-  cpns_tkp: '🤝 SKD - TKP',
-  cpns_skb: '📋 SKB',
-  cpns_koran: '📰 Tes Koran (Kraepelin)',
-  cpns_figural: '🧠 Psikotes & Figural'
+const MENUS_BY_LEVEL = {
+  level_sd: [
+    { id: 'sd_matematika', icon: '🧮', name: 'Matematika SD', desc: 'KPK, FPB & Desimal' },
+    { id: 'sd_ipa', icon: '🔬', name: 'IPA (Sains)', desc: 'Alam, Hewan & Tata Surya' },
+    { id: 'sd_ips', icon: '🌍', name: 'IPS & PPKn', desc: 'Budaya, Sejarah & Pancasila' },
+    { id: 'sd_bindo', icon: '📖', name: 'Bahasa Indonesia', desc: 'Pantun, Ejaan & Sinonim' },
+    { id: 'sd_bing', icon: '🇬🇧', name: 'Bahasa Inggris', desc: 'Vocabulary & Grammar' },
+    { id: 'coding', icon: '🤖', name: 'Coding & Logika', desc: 'Logika & Labirin 6×6' }
+  ],
+  level_smp: [
+    { id: 'smp_matematika', icon: '📐', name: 'Matematika SMP', desc: 'Pythagoras, Fungsi & Peluang' },
+    { id: 'smp_ipa', icon: '🧪', name: 'IPA Terpadu', desc: 'Fisika, Gaya & Biologi Sel' },
+    { id: 'smp_ips', icon: '🌏', name: 'IPS & Sejarah', desc: 'ASEAN, Sejarah & Geografi' },
+    { id: 'smp_bindo', icon: '📚', name: 'Bahasa Indonesia', desc: 'Majas, Teks & Kalimat' },
+    { id: 'smp_bing', icon: '🇬🇧', name: 'Bahasa Inggris', desc: 'Tenses & Vocabulary' },
+    { id: 'coding', icon: '💻', name: 'Informatika & Coding', desc: 'Boolean, Logika & Labirin' }
+  ],
+  level_sma: [
+    { id: 'sma_matematika', icon: '📈', name: 'Matematika SMA', desc: 'Trigonometri, Log & Kuadrat' },
+    { id: 'sma_fisika', icon: '⚡', name: 'Fisika', desc: 'Listrik, Energi & Gelombang' },
+    { id: 'sma_kimia', icon: '⚗️', name: 'Kimia', desc: 'Unsur, Ikatan & Asam-Basa' },
+    { id: 'sma_biologi', icon: '🧬', name: 'Biologi', desc: 'Genetika, Mitosis & Ekologi' },
+    { id: 'sma_bing', icon: '🇬🇧', name: 'Bahasa Inggris', desc: 'Passive, Conditional & TPS' },
+    { id: 'coding', icon: '💻', name: 'Informatika', desc: 'Stack, Algoritma & Labirin' }
+  ],
+  level_kuliah: [
+    { id: 'kuliah_kalkulus', icon: '∫', name: 'Kalkulus & Aljabar', desc: 'Turunan & Matriks' },
+    { id: 'kuliah_statistika', icon: '📊', name: 'Statistika', desc: 'Mean, Data & Probabilitas' },
+    { id: 'kuliah_algo', icon: '💻', name: 'Algoritma & Data', desc: 'Big-O, Tree & Sorting' },
+    { id: 'kuliah_db', icon: '🗄️', name: 'Basis Data & Jaringan', desc: 'SQL, HTTP & OSI Layer' },
+    { id: 'kuliah_bing', icon: '🌐', name: 'English Akademik', desc: 'TOEFL & Academic Vocab' },
+    { id: 'kuliah_ilmiah', icon: '📝', name: 'Metodologi Ilmiah', desc: 'Abstrak, Parafrasa & Riset' }
+  ],
+  level_olimpiade: [
+    { id: 'osn_matematika', icon: '🧮', name: 'OSN Matematika', desc: 'Teori Bilangan & Kombinatorika' },
+    { id: 'osn_fisika', icon: '⚡', name: 'OSN Fisika', desc: 'Mekanika & Termodinamika' },
+    { id: 'osn_kimia', icon: '⚗️', name: 'OSN Kimia', desc: 'Redoks, Hibridisasi & Asam' },
+    { id: 'osn_biologi', icon: '🧬', name: 'OSN Biologi', desc: 'Biokimia & Genetika Populasi' },
+    { id: 'osn_komputer', icon: '💻', name: 'OSN Informatika', desc: 'Dijkstra, Graf & Kombinatorik' },
+    { id: 'osn_astro', icon: '🔭', name: 'Astronomi & Kebumian', desc: 'Kepler, Atmosfer & Tata Surya' }
+  ],
+  level_cpns: [
+    { id: 'cpns_twk', icon: '📜', name: 'SKD - TWK', desc: 'Pancasila, UUD & NKRI' },
+    { id: 'cpns_tiu', icon: '🧩', name: 'SKD - TIU', desc: 'Verbal, Numerik & Silogisme' },
+    { id: 'cpns_tkp', icon: '🤝', name: 'SKD - TKP', desc: 'Pelayanan & Profesionalisme' },
+    { id: 'cpns_skb', icon: '📋', name: 'SKB', desc: 'Manajemen ASN & BerAKHLAK' },
+    { id: 'cpns_koran', icon: '📰', name: 'Tes Koran', desc: 'Pauli / Kraepelin (60s)' },
+    { id: 'cpns_figural', icon: '🧠', name: 'Psikotes & Figural', desc: 'Rotasi, Pola & Analitis' }
+  ]
 };
+
+function getMenusForAgeMode(ageMode) {
+  if (MENUS_BY_LEVEL[ageMode]) return MENUS_BY_LEVEL[ageMode];
+  if (ageMode === 'age_6_7' || ageMode === 'age_8_9' || ageMode === 'age_10_plus') {
+    return MENUS_KIDS_OLDER;
+  }
+  return MENUS_KIDS_EARLY;
+}
+
+function getSubjectLabel(subjectId, ageMode) {
+  const menus = getMenusForAgeMode(ageMode);
+  const found = menus.find((m) => m.id === subjectId);
+  return found ? `${found.icon} ${found.name}` : subjectId;
+}
 
 let currentSubject = null;
 let gateAnswer = 0;
@@ -116,15 +157,13 @@ function renderLevelDropdown() {
 
 function renderSubjectsGrid() {
   const profile = storage.getActiveProfile();
-  const isCpns = profile.ageMode === 'level_cpns';
-  const isSchool = profile.ageMode.startsWith('level_') && !isCpns;
-  const menus = isCpns ? CPNS_MENUS : isSchool ? STANDARD_MENUS_SCHOOL : STANDARD_MENUS_KIDS;
+  const menus = getMenusForAgeMode(profile.ageMode);
 
   const grid = $('subjects-grid');
   grid.innerHTML = menus
     .map(
-      (m) => `
-      <button class="btn-3d subject-card subj-${m.id}" data-subject="${m.id}">
+      (m, idx) => `
+      <button class="btn-3d subject-card card-color-${idx % 6}" data-subject="${m.id}">
         <span class="subj-icon">${m.icon}</span>
         <span class="subj-name">${m.name}</span>
         <span class="subj-desc">${m.desc}</span>
@@ -162,7 +201,7 @@ function refreshUI() {
   $('hero-sub').textContent =
     profile.ageMode === 'level_cpns'
       ? 'Kategori CPNS • Pilih SKD (TWK, TIU, TKP), SKB, Tes Koran, atau Psikotes!'
-      : `${profile.name} (${profile.modeLabel}) • Pilih menu belajar di bawah!`;
+      : `${profile.name} (${profile.modeLabel}) • Pilih mata pelajaran di bawah!`;
 
   $('btn-mute').textContent = storage.state.muted ? '🔇' : '🔊';
   sound.setMuted(storage.state.muted);
@@ -199,7 +238,7 @@ function handleGameAnswer(isCorrect, starsEarned = 1) {
 function startSubject(subject) {
   currentSubject = subject;
   const profile = storage.getActiveProfile();
-  $('game-subject-badge').textContent = `${ALL_SUBJECT_LABELS[subject] || subject} • ${profile.ageLabel}`;
+  $('game-subject-badge').textContent = `${getSubjectLabel(subject, profile.ageMode)} • ${profile.ageLabel}`;
   showScreen('screen-game');
 
   const stage = $('game-stage');
@@ -257,20 +296,15 @@ function populateParentSettings() {
 
   $('stats-profile-name').textContent = profile.name;
 
-  const isCpns = profile.ageMode === 'level_cpns';
-  const relevantKeys = isCpns
-    ? ['cpns_twk', 'cpns_tiu', 'cpns_tkp', 'cpns_skb', 'cpns_koran', 'cpns_figural']
-    : ['huruf', 'angka', 'menulis', 'membaca', 'berhitung', 'coding'];
-
+  const menus = getMenusForAgeMode(profile.ageMode);
   const statsList = $('stats-list');
-  statsList.innerHTML = relevantKeys
-    .map((key) => {
-      const label = ALL_SUBJECT_LABELS[key];
-      const s = profile.progress[key] || { questionsAnswered: 0, correctAnswers: 0 };
+  statsList.innerHTML = menus
+    .map((m) => {
+      const s = profile.progress[m.id] || { questionsAnswered: 0, correctAnswers: 0 };
       const acc = s.questionsAnswered > 0 ? Math.round((s.correctAnswers / s.questionsAnswered) * 100) : 0;
       return `
         <div class="stat-row">
-          <span>${label}</span>
+          <span>${m.icon} ${m.name}</span>
           <strong>${s.correctAnswers}/${s.questionsAnswered} (${acc}%)</strong>
         </div>
       `;
@@ -393,7 +427,6 @@ function bindEvents() {
     sound.playPop();
   });
 
-  // Fallback to speak welcome greeting on first tap if browser blocked autoplay
   document.addEventListener('pointerdown', () => speakWelcome(), { once: true });
 }
 
