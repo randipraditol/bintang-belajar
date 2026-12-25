@@ -43,13 +43,18 @@
     <main class="main-content" id="main-content">
       <!-- Home Screen -->
       <section id="screen-home" class="screen active">
-        <div class="age-section-label">Pilih Kelompok Umur:</div>
-        <div class="profile-switcher age-grid-6" id="profile-switcher"></div>
+        <div class="level-select-wrap">
+          <label for="level-select" class="age-section-label">📚 Pilih Kategori / Level:</label>
+          <select id="level-select" class="level-dropdown" aria-label="Pilih Kategori atau Level"></select>
+        </div>
 
         <div class="hero-banner" id="hero-banner">
           <div class="hero-mascot" id="hero-mascot">🐰</div>
           <div class="hero-text">
-            <h1 id="hero-greeting">Halo Adik! Ayo Main!</h1>
+            <div class="hero-title-row">
+              <h1 id="hero-greeting">Selamat Datang!</h1>
+              <button class="btn-edit-name" id="btn-edit-name" title="Ubah Nama">✏️</button>
+            </div>
             <p id="hero-sub">Pilih permainan seru di bawah ini ya!</p>
           </div>
         </div>
@@ -90,6 +95,19 @@
     <div>
       <strong>Stiker Baru Terbuka!</strong>
       <div id="toast-text">Bintang Emas</div>
+    </div>
+  </div>
+
+  <!-- Welcome Name Modal -->
+  <div class="modal-backdrop hidden" id="name-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👋 Halo! Siapa Nama Kamu?</h3>
+        <button class="btn-close" id="btn-close-name-modal">✕</button>
+      </div>
+      <p class="help-text" style="font-size:0.95rem;">Masukkan namamu supaya aplikasi bisa menyapa saat dibuka!</p>
+      <input type="text" id="input-user-name" class="input-field" placeholder="Contoh: Budi, Aisyah, Adik..." maxlength="24" />
+      <button class="btn-3d btn-success full-width" id="btn-save-user-name">Mulai Belajar! 🚀</button>
     </div>
   </div>
 

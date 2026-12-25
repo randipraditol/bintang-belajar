@@ -49,6 +49,7 @@ const ALL_SUBJECT_LABELS = {
 
 let currentSubject = null;
 let gateAnswer = 0;
+let welcomeSpoken = false;
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -91,32 +92,26 @@ function showStickerToast(sticker) {
   setTimeout(() => $('sticker-toast').classList.add('hidden'), 3200);
 }
 
-function renderProfileSwitcher() {
+function renderLevelDropdown() {
+  const select = $('level-select');
   const active = storage.getActiveProfile();
-  const switcher = $('profile-switcher');
-  switcher.innerHTML = AGE_GROUPS.map((g) => {
-    const p = storage.state.profiles[g.id];
-    const isActive = active.id === g.id;
-    return `
-      <button class="profile-card ${isActive ? 'active' : ''}" data-profile="${g.id}" id="card-${g.id}">
-        <span class="profile-avatar">${g.avatar}</span>
-        <div class="profile-info">
-          <strong>${p.name}</strong>
-          <span>${g.modeLabel}</span>
-        </div>
-      </button>
-    `;
-  }).join('');
+  const kidsGroups = AGE_GROUPS.filter((g) => g.id.startsWith('age_'));
+  const schoolGroups = AGE_GROUPS.filter((g) => g.id.startsWith('level_'));
 
-  switcher.querySelectorAll('.profile-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      sound.playPop();
-      storage.setActiveProfile(card.dataset.profile);
-      refreshUI();
-      const p = storage.getActiveProfile();
-      sound.speak(`Mode ${p.name} dipilih!`);
-    });
-  });
+  const renderOpt = (g) => {
+    const p = storage.state.profiles[g.id];
+    const selected = active.id === g.id ? 'selected' : '';
+    return `<option value="${g.id}" ${selected}>${g.avatar} ${p.name} — ${g.modeLabel}</option>`;
+  };
+
+  select.innerHTML = `
+    <optgroup label="👶 Kelompok Umur Anak">
+      ${kidsGroups.map(renderOpt).join('')}
+    </optgroup>
+    <optgroup label="🎓 Sekolah, Kuliah, Olimpiade & CPNS">
+      ${schoolGroups.map(renderOpt).join('')}
+    </optgroup>
+  `;
 }
 
 function renderSubjectsGrid() {
@@ -147,24 +142,45 @@ function renderSubjectsGrid() {
 }
 
 function refreshUI() {
-  renderProfileSwitcher();
+  renderLevelDropdown();
   renderSubjectsGrid();
 
   const profile = storage.getActiveProfile();
+  const userName = storage.state.userName;
   $('star-count').textContent = profile.stars;
   $('game-streak-badge').textContent = `🔥 ${profile.streak}`;
   $('sticker-badge').textContent = `${profile.stickers.length}/${STICKER_CATALOG.length}`;
 
   $('hero-mascot').textContent = profile.avatar;
-  $('hero-greeting').textContent =
-    profile.ageMode === 'level_cpns' ? 'Simulasi Test CPNS & CAT' : `Halo ${profile.name}! Ayo Belajar!`;
+  if (userName) {
+    $('hero-greeting').textContent = `Selamat Datang, ${userName}!`;
+  } else {
+    $('hero-greeting').textContent =
+      profile.ageMode === 'level_cpns' ? 'Simulasi Test CPNS & CAT' : `Selamat Datang!`;
+  }
+
   $('hero-sub').textContent =
     profile.ageMode === 'level_cpns'
-      ? 'Pilih kategori SKD (TWK, TIU, TKP), SKB, Tes Koran, atau Psikotes!'
-      : `${profile.modeLabel} • Pilih permainan seru di bawah ini!`;
+      ? 'Kategori CPNS • Pilih SKD (TWK, TIU, TKP), SKB, Tes Koran, atau Psikotes!'
+      : `${profile.name} (${profile.modeLabel}) • Pilih menu belajar di bawah!`;
 
   $('btn-mute').textContent = storage.state.muted ? '🔇' : '🔊';
   sound.setMuted(storage.state.muted);
+}
+
+function speakWelcome() {
+  if (welcomeSpoken) return;
+  const userName = storage.state.userName;
+  if (userName) {
+    welcomeSpoken = true;
+    sound.speak(`Selamat datang, ${userName}! Ayo belajar bersama!`);
+  }
+}
+
+function openNameModal() {
+  $('input-user-name').value = storage.state.userName || '';
+  $('name-modal').classList.remove('hidden');
+  setTimeout(() => $('input-user-name').focus(), 100);
 }
 
 function handleGameAnswer(isCorrect, starsEarned = 1) {
@@ -269,6 +285,38 @@ function populateParentSettings() {
 }
 
 function bindEvents() {
+  $('level-select').addEventListener('change', (e) => {
+    sound.playPop();
+    storage.setActiveProfile(e.target.value);
+    refreshUI();
+    const p = storage.getActiveProfile();
+    sound.speak(`Kategori ${p.name} dipilih!`);
+  });
+
+  $('btn-edit-name').addEventListener('click', () => {
+    sound.playPop();
+    openNameModal();
+  });
+
+  $('btn-close-name-modal').addEventListener('click', () => {
+    $('name-modal').classList.add('hidden');
+  });
+
+  $('btn-save-user-name').addEventListener('click', () => {
+    const val = $('input-user-name').value.trim();
+    if (!val) {
+      sound.playWrong();
+      $('input-user-name').placeholder = 'Ketik namamu dulu ya...';
+      return;
+    }
+    storage.setUserName(val);
+    $('name-modal').classList.add('hidden');
+    sound.playSuccess();
+    refreshUI();
+    welcomeSpoken = true;
+    sound.speak(`Selamat datang, ${val}! Ayo belajar bersama!`);
+  });
+
   $('btn-home').addEventListener('click', () => {
     sound.playPop();
     refreshUI();
@@ -344,7 +392,16 @@ function bindEvents() {
     populateParentSettings();
     sound.playPop();
   });
+
+  // Fallback to speak welcome greeting on first tap if browser blocked autoplay
+  document.addEventListener('pointerdown', () => speakWelcome(), { once: true });
 }
 
 refreshUI();
 bindEvents();
+
+if (!storage.state.userName) {
+  openNameModal();
+} else {
+  setTimeout(speakWelcome, 350);
+}

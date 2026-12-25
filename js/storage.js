@@ -55,6 +55,7 @@ function defaultState() {
   });
   return {
     activeProfileId: 'age_3_4',
+    userName: '',
     muted: false,
     profiles
   };
@@ -128,6 +129,11 @@ class StorageManager {
       this.state.activeProfileId = profileId;
       this.saveLocal();
     }
+  }
+
+  setUserName(name) {
+    this.state.userName = (name || '').trim().slice(0, 24);
+    this.saveLocal();
   }
 
   updateProfileName(profileId, name) {

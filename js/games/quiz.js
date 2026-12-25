@@ -54,8 +54,9 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
       return `<div class="visual-sequence">${currentQ.visual}</div>`;
     }
     if (currentQ.visual) {
+      const isLabel = String(currentQ.visual).length > 4;
       return `
-        <div class="visual-emoji">${currentQ.visual}</div>
+        <div class="${isLabel ? 'visual-badge-text' : 'visual-emoji'}">${currentQ.visual}</div>
         ${currentQ.visualSub ? `<div class="visual-sub">${currentQ.visualSub}</div>` : ''}
         ${currentQ.visualHint ? `<div class="visual-hint">${currentQ.visualHint}</div>` : ''}
       `;
@@ -129,6 +130,8 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
 
   function render() {
     const isToddler = ageMode === 'age_1_2' || ageMode === 'age_3_4';
+    const hasLongText = currentQ.options ? currentQ.options.some((o) => String(o.label).length > 10) : false;
+    const gridCls = hasLongText ? 'cols-1' : currentQ.options && currentQ.options.length <= 3 ? 'cols-3' : 'cols-2';
     container.innerHTML = `
       <div class="quiz-card">
         <div class="prompt-row">
@@ -152,11 +155,11 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
               <button class="btn-3d btn-secondary btn-small" id="btn-reset-syl">🔄 Ulangi Susunan</button>
             `
             : `
-              <div class="options-grid ${currentQ.options.length <= 3 ? 'cols-3' : 'cols-2'}">
+              <div class="options-grid ${gridCls}">
                 ${currentQ.options
                   .map(
                     (opt) => `
-                    <button class="btn-3d btn-option ${isToddler ? 'btn-option-lg' : ''} ${opt.isEmojiOption ? 'btn-emoji-opt' : ''}" data-val="${opt.value}">
+                    <button class="btn-3d btn-option ${isToddler ? 'btn-option-lg' : ''} ${opt.isEmojiOption ? 'btn-emoji-opt' : ''} ${hasLongText ? 'btn-option-text' : ''}" data-val="${opt.value}">
                       <span class="opt-main">${opt.label}</span>
                       ${opt.subLabel ? `<span class="opt-sub">${opt.subLabel}</span>` : ''}
                     </button>
