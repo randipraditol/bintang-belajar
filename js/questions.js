@@ -1,6 +1,6 @@
-// Massive Question Bank + Procedural Generators for 6 Age Groups:
-// age_1_2 (1-2 thn), age_3_4 (3-4 thn), age_4_5 (4-5 thn),
-// age_6_7 (6-7 thn), age_8_9 (8-9 thn), age_10_plus (10+ thn)
+// Massive Question Bank + Procedural Generators for 12 Levels:
+// age_1_2 .. age_10_plus, level_sd .. level_cpns
+import { generateAdvancedQuestion } from './questions_advanced.js';
 
 export const ALPHABET_DATA = [
   { letter: 'A', lower: 'a', word: 'Apel', emoji: '🍎', isVowel: true },
@@ -1362,8 +1362,19 @@ const CODING_THEMES = [
 export function generateCodingLevel(ageMode, levelNum = 1) {
   const theme = CODING_THEMES[(levelNum - 1) % CODING_THEMES.length];
 
-  // For older kids (6-7, 8-9, 10+), alternate between Maze Programming and Coding Logic Quizzes!
-  if ((ageMode === 'age_6_7' || ageMode === 'age_8_9' || ageMode === 'age_10_plus') && levelNum % 2 === 0) {
+  // For older kids & school/university levels, alternate between Maze Programming and Coding Logic Quizzes!
+  if ((ageMode === 'age_6_7' || ageMode === 'age_8_9' || ageMode === 'age_10_plus' || ageMode.startsWith('level_')) && levelNum % 2 === 0) {
+    if (ageMode.startsWith('level_')) {
+      const adv = generateAdvancedQuestion(ageMode, 'coding');
+      return {
+        mode: 'logic-quiz',
+        prompt: adv.prompt,
+        speech: adv.speech,
+        visual: adv.visual,
+        options: adv.options.map((o) => o.label),
+        answer: adv.answer
+      };
+    }
     if (ageMode === 'age_6_7') {
       const steps = pickRandom([
         { seq: ['⬆️', '➡️', '⬆️', '➡️'], q: 'Jika Robot mulai dari bawah, ke arah mana langkah ke-2?', ans: '➡️ Kanan', opts: ['➡️ Kanan', '⬆️ Atas', '⬅️ Kiri', '⬇️ Bawah'] },

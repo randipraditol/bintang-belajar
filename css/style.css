@@ -320,6 +320,117 @@ h1, h2, h3, h4, .brand-title, .subj-name, .btn-option, .syllable-slot, .visual-b
 .subj-berhitung { background: linear-gradient(160deg, #FB923C, #F97316); border-bottom: 6px solid #C2410C; }
 .subj-coding { background: linear-gradient(160deg, #A78BFA, #8B5CF6); border-bottom: 6px solid #6D28D9; }
 
+.subj-cpns_twk { background: linear-gradient(160deg, #EF4444, #B91C1C); border-bottom: 6px solid #7F1D1D; }
+.subj-cpns_tiu { background: linear-gradient(160deg, #3B82F6, #1D4ED8); border-bottom: 6px solid #1E3A8A; }
+.subj-cpns_tkp { background: linear-gradient(160deg, #10B981, #047857); border-bottom: 6px solid #064E3B; }
+.subj-cpns_skb { background: linear-gradient(160deg, #F59E0B, #D97706); border-bottom: 6px solid #92400E; }
+.subj-cpns_koran { background: linear-gradient(160deg, #EC4899, #BE185D); border-bottom: 6px solid #831843; }
+.subj-cpns_figural { background: linear-gradient(160deg, #8B5CF6, #6D28D9); border-bottom: 6px solid #4C1D95; }
+
+/* Tes Koran (Kraepelin / Pauli) */
+.koran-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.koran-intro, .koran-result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.koran-intro h2, .koran-result h2 { margin: 0; }
+.koran-intro p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+.koran-example {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.koran-strip {
+  background: #F8FAFC;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.koran-active-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.koran-num {
+  background: #FFFFFF;
+  border: 2px solid #BAE6FD;
+  border-radius: 14px;
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue-dark);
+}
+
+.koran-q {
+  color: var(--pink);
+}
+
+.koran-upcoming {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.koran-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.btn-keypad {
+  background: #F0F9FF;
+  border: 2px solid #BAE6FD;
+  border-bottom: 5px solid #38BDF8;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  padding: 14px 0;
+}
+
+.koran-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.koran-stat-box {
+  background: #F8FAFC;
+  border: 2px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.koran-stat-box strong { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: var(--blue-dark); }
+.koran-stat-box span { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+
 .home-footer-actions {
   display: flex;
   justify-content: center;

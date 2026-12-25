@@ -5,6 +5,7 @@ import {
   generateReadingQuestion,
   generateMathQuestion
 } from '../questions.js';
+import { generateAdvancedQuestion } from '../questions_advanced.js';
 
 export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
   let currentQ = null;
@@ -14,7 +15,9 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
   function nextQuestion() {
     locked = false;
     builtSyllables = [];
-    if (subject === 'huruf') currentQ = generateLetterQuestion(ageMode);
+    if (ageMode.startsWith('level_')) {
+      currentQ = generateAdvancedQuestion(ageMode, subject);
+    } else if (subject === 'huruf') currentQ = generateLetterQuestion(ageMode);
     else if (subject === 'angka') currentQ = generateNumberQuestion(ageMode);
     else if (subject === 'membaca') currentQ = generateReadingQuestion(ageMode);
     else currentQ = generateMathQuestion(ageMode);

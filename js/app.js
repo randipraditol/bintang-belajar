@@ -3,14 +3,48 @@ import { storage, AGE_GROUPS, STICKER_CATALOG } from './storage.js';
 import { renderQuizGame } from './games/quiz.js';
 import { renderWritingGame } from './games/writing.js';
 import { renderCodingGame } from './games/coding.js';
+import { renderTesKoranGame } from './games/tes_koran.js';
 
-const SUBJECT_LABELS = {
-  huruf: '🔤 Mengenal Huruf',
-  angka: '🔢 Mengenal Angka',
-  menulis: '✏️ Belajar Menulis',
-  membaca: '📖 Belajar Membaca',
-  berhitung: '🧮 Berhitung Seru',
-  coding: '🤖 Coding Anak'
+const STANDARD_MENUS_KIDS = [
+  { id: 'huruf', icon: '🔤', name: 'Mengenal Huruf', desc: 'A sampai Z & Suara' },
+  { id: 'angka', icon: '🔢', name: 'Mengenal Angka', desc: 'Hitung & Urutan' },
+  { id: 'menulis', icon: '✏️', name: 'Belajar Menulis', desc: 'Tebalkan & Gambar' },
+  { id: 'membaca', icon: '📖', name: 'Belajar Membaca', desc: 'Kata & Suku Kata' },
+  { id: 'berhitung', icon: '🧮', name: 'Berhitung Seru', desc: 'Tambah & Kurang' },
+  { id: 'coding', icon: '🤖', name: 'Coding Anak', desc: 'Logika & Labirin' }
+];
+
+const STANDARD_MENUS_SCHOOL = [
+  { id: 'huruf', icon: '✍️', name: 'Bahasa & Ejaan', desc: 'Tata Bahasa & EYD' },
+  { id: 'angka', icon: '🔢', name: 'Bilangan & Pola', desc: 'Deret & Teori Angka' },
+  { id: 'menulis', icon: '✏️', name: 'Latihan Menulis', desc: 'Istilah & Kaligrafi' },
+  { id: 'membaca', icon: '📖', name: 'Literasi & Teks', desc: 'Pemahaman Bacaan' },
+  { id: 'berhitung', icon: '🧮', name: 'Matematika', desc: 'Aljabar & Geometri' },
+  { id: 'coding', icon: '💻', name: 'Coding & Algoritma', desc: 'Logika & Pemrograman' }
+];
+
+const CPNS_MENUS = [
+  { id: 'cpns_twk', icon: '📜', name: 'SKD - TWK', desc: 'Pancasila, UUD & NKRI' },
+  { id: 'cpns_tiu', icon: '🧩', name: 'SKD - TIU', desc: 'Verbal, Numerik & Silogisme' },
+  { id: 'cpns_tkp', icon: '🤝', name: 'SKD - TKP', desc: 'Pelayanan & Profesionalisme' },
+  { id: 'cpns_skb', icon: '📋', name: 'SKB', desc: 'Manajemen ASN & BerAKHLAK' },
+  { id: 'cpns_koran', icon: '📰', name: 'Tes Koran', desc: 'Pauli / Kraepelin (60s)' },
+  { id: 'cpns_figural', icon: '🧠', name: 'Psikotes & Figural', desc: 'Rotasi, Pola & Analitis' }
+];
+
+const ALL_SUBJECT_LABELS = {
+  huruf: '🔤 Huruf & Bahasa',
+  angka: '🔢 Angka & Bilangan',
+  menulis: '✏️ Menulis',
+  membaca: '📖 Membaca & Literasi',
+  berhitung: '🧮 Berhitung & Matematika',
+  coding: '💻 Coding & Logika',
+  cpns_twk: '📜 SKD - TWK',
+  cpns_tiu: '🧩 SKD - TIU',
+  cpns_tkp: '🤝 SKD - TKP',
+  cpns_skb: '📋 SKB',
+  cpns_koran: '📰 Tes Koran (Kraepelin)',
+  cpns_figural: '🧠 Psikotes & Figural'
 };
 
 let currentSubject = null;
@@ -80,21 +114,54 @@ function renderProfileSwitcher() {
       storage.setActiveProfile(card.dataset.profile);
       refreshUI();
       const p = storage.getActiveProfile();
-      sound.speak(`Halo ${p.name}! Ayo belajar bersama!`);
+      sound.speak(`Mode ${p.name} dipilih!`);
+    });
+  });
+}
+
+function renderSubjectsGrid() {
+  const profile = storage.getActiveProfile();
+  const isCpns = profile.ageMode === 'level_cpns';
+  const isSchool = profile.ageMode.startsWith('level_') && !isCpns;
+  const menus = isCpns ? CPNS_MENUS : isSchool ? STANDARD_MENUS_SCHOOL : STANDARD_MENUS_KIDS;
+
+  const grid = $('subjects-grid');
+  grid.innerHTML = menus
+    .map(
+      (m) => `
+      <button class="btn-3d subject-card subj-${m.id}" data-subject="${m.id}">
+        <span class="subj-icon">${m.icon}</span>
+        <span class="subj-name">${m.name}</span>
+        <span class="subj-desc">${m.desc}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  grid.querySelectorAll('.subject-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      sound.playPop();
+      startSubject(card.dataset.subject);
     });
   });
 }
 
 function refreshUI() {
   renderProfileSwitcher();
+  renderSubjectsGrid();
+
   const profile = storage.getActiveProfile();
   $('star-count').textContent = profile.stars;
   $('game-streak-badge').textContent = `🔥 ${profile.streak}`;
   $('sticker-badge').textContent = `${profile.stickers.length}/${STICKER_CATALOG.length}`;
 
   $('hero-mascot').textContent = profile.avatar;
-  $('hero-greeting').textContent = `Halo ${profile.name}! Ayo Main!`;
-  $('hero-sub').textContent = `${profile.modeLabel} • Pilih permainan seru di bawah ini!`;
+  $('hero-greeting').textContent =
+    profile.ageMode === 'level_cpns' ? 'Simulasi Test CPNS & CAT' : `Halo ${profile.name}! Ayo Belajar!`;
+  $('hero-sub').textContent =
+    profile.ageMode === 'level_cpns'
+      ? 'Pilih kategori SKD (TWK, TIU, TKP), SKB, Tes Koran, atau Psikotes!'
+      : `${profile.modeLabel} • Pilih permainan seru di bawah ini!`;
 
   $('btn-mute').textContent = storage.state.muted ? '🔇' : '🔊';
   sound.setMuted(storage.state.muted);
@@ -116,13 +183,15 @@ function handleGameAnswer(isCorrect, starsEarned = 1) {
 function startSubject(subject) {
   currentSubject = subject;
   const profile = storage.getActiveProfile();
-  $('game-subject-badge').textContent = `${SUBJECT_LABELS[subject]} • ${profile.ageLabel}`;
+  $('game-subject-badge').textContent = `${ALL_SUBJECT_LABELS[subject] || subject} • ${profile.ageLabel}`;
   showScreen('screen-game');
 
   const stage = $('game-stage');
   stage.innerHTML = '';
 
-  if (subject === 'menulis') {
+  if (subject === 'cpns_koran') {
+    renderTesKoranGame({ container: stage, onAnswer: handleGameAnswer });
+  } else if (subject === 'menulis') {
     renderWritingGame({ container: stage, ageMode: profile.ageMode, onAnswer: handleGameAnswer });
   } else if (subject === 'coding') {
     renderCodingGame({ container: stage, ageMode: profile.ageMode, onAnswer: handleGameAnswer });
@@ -172,9 +241,15 @@ function populateParentSettings() {
 
   $('stats-profile-name').textContent = profile.name;
 
+  const isCpns = profile.ageMode === 'level_cpns';
+  const relevantKeys = isCpns
+    ? ['cpns_twk', 'cpns_tiu', 'cpns_tkp', 'cpns_skb', 'cpns_koran', 'cpns_figural']
+    : ['huruf', 'angka', 'menulis', 'membaca', 'berhitung', 'coding'];
+
   const statsList = $('stats-list');
-  statsList.innerHTML = Object.entries(SUBJECT_LABELS)
-    .map(([key, label]) => {
+  statsList.innerHTML = relevantKeys
+    .map((key) => {
+      const label = ALL_SUBJECT_LABELS[key];
       const s = profile.progress[key] || { questionsAnswered: 0, correctAnswers: 0 };
       const acc = s.questionsAnswered > 0 ? Math.round((s.correctAnswers / s.questionsAnswered) * 100) : 0;
       return `
@@ -194,13 +269,6 @@ function populateParentSettings() {
 }
 
 function bindEvents() {
-  document.querySelectorAll('.subject-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      sound.playPop();
-      startSubject(card.dataset.subject);
-    });
-  });
-
   $('btn-home').addEventListener('click', () => {
     sound.playPop();
     refreshUI();

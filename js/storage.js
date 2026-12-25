@@ -9,7 +9,13 @@ export const AGE_GROUPS = [
   { id: 'age_4_5', name: '4-5 Tahun', shortLabel: '4–5 Thn', modeLabel: 'Mode TK', avatar: '🦊', color: '#FBBF24' },
   { id: 'age_6_7', name: '6-7 Tahun', shortLabel: '6–7 Thn', modeLabel: 'Mode SD Awal', avatar: '🦁', color: '#34D399' },
   { id: 'age_8_9', name: '8-9 Tahun', shortLabel: '8–9 Thn', modeLabel: 'Mode SD', avatar: '🚀', color: '#FB923C' },
-  { id: 'age_10_plus', name: '10+ Tahun', shortLabel: '10+ Thn', modeLabel: 'Mode Jagoan', avatar: '🧠', color: '#A78BFA' }
+  { id: 'age_10_plus', name: '10+ Tahun', shortLabel: '10+ Thn', modeLabel: 'Mode Jagoan', avatar: '🧠', color: '#A78BFA' },
+  { id: 'level_sd', name: 'SD', shortLabel: 'SD', modeLabel: 'Sekolah Dasar', avatar: '🎒', color: '#EF4444' },
+  { id: 'level_smp', name: 'SMP', shortLabel: 'SMP', modeLabel: 'Menengah Pertama', avatar: '📘', color: '#3B82F6' },
+  { id: 'level_sma', name: 'SMA', shortLabel: 'SMA', modeLabel: 'Menengah Atas', avatar: '🎓', color: '#8B5CF6' },
+  { id: 'level_kuliah', name: 'Kuliah', shortLabel: 'Kuliah', modeLabel: 'Perguruan Tinggi', avatar: '🏛️', color: '#0D9488' },
+  { id: 'level_olimpiade', name: 'Olimpiade', shortLabel: 'Olimpiade', modeLabel: 'OSN & Kompetisi', avatar: '🏅', color: '#D97706' },
+  { id: 'level_cpns', name: 'Test CPNS', shortLabel: 'CPNS', modeLabel: 'CAT & Psikotes', avatar: '🇮🇩', color: '#DC2626' }
 ];
 
 export const STICKER_CATALOG = [
