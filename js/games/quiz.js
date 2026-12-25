@@ -24,7 +24,8 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
 
     render();
     if (currentQ.speech) {
-      setTimeout(() => sound.speak(currentQ.speech), 180);
+      const lang = currentQ.speechLang || 'id-ID';
+      setTimeout(() => sound.speak(currentQ.speech, { lang, rate: lang.startsWith('en') ? 0.94 : 0.92, pitch: lang.startsWith('en') ? 1.0 : 1.12 }), 180);
     }
   }
 
@@ -174,7 +175,8 @@ export function renderQuizGame({ container, subject, ageMode, onAnswer }) {
 
     container.querySelector('#btn-repeat-speech').addEventListener('click', () => {
       sound.playPop();
-      sound.speak(currentQ.speech || currentQ.prompt);
+      const lang = currentQ.speechLang || 'id-ID';
+      sound.speak(currentQ.speech || currentQ.prompt, { lang, rate: lang.startsWith('en') ? 0.94 : 0.92, pitch: lang.startsWith('en') ? 1.0 : 1.12 });
     });
 
     if (currentQ.type === 'syllable-builder') {

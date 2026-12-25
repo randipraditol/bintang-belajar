@@ -15,7 +15,11 @@ export const AGE_GROUPS = [
   { id: 'level_sma', name: 'SMA', shortLabel: 'SMA', modeLabel: 'Menengah Atas', avatar: '🎓', color: '#8B5CF6' },
   { id: 'level_kuliah', name: 'Kuliah', shortLabel: 'Kuliah', modeLabel: 'Perguruan Tinggi', avatar: '🏛️', color: '#0D9488' },
   { id: 'level_olimpiade', name: 'Olimpiade', shortLabel: 'Olimpiade', modeLabel: 'OSN & Kompetisi', avatar: '🏅', color: '#D97706' },
-  { id: 'level_cpns', name: 'Test CPNS', shortLabel: 'CPNS', modeLabel: 'CAT & Psikotes', avatar: '🇮🇩', color: '#DC2626' }
+  { id: 'level_cpns', name: 'Test CPNS', shortLabel: 'CPNS', modeLabel: 'CAT & Psikotes', avatar: '🇮🇩', color: '#DC2626' },
+  { id: 'level_toefl_ibt', name: 'TOEFL iBT', shortLabel: 'TOEFL iBT', modeLabel: 'Internet-Based Test', avatar: '🎧', color: '#0284C7' },
+  { id: 'level_toefl_itp', name: 'TOEFL ITP', shortLabel: 'TOEFL ITP', modeLabel: 'Institutional Test', avatar: '📝', color: '#2563EB' },
+  { id: 'level_toefl_pbt', name: 'TOEFL PBT', shortLabel: 'TOEFL PBT', modeLabel: 'Paper-Based Test', avatar: '📄', color: '#4F46E5' },
+  { id: 'level_toefl_pred', name: 'TOEFL Prediction', shortLabel: 'TOEFL Pred', modeLabel: 'Simulasi & Prediksi', avatar: '🎯', color: '#7C3AED' }
 ];
 
 export const STICKER_CATALOG = [

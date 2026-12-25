@@ -71,6 +71,38 @@ const MENUS_BY_LEVEL = {
     { id: 'cpns_skb', icon: '📋', name: 'SKB', desc: 'Manajemen ASN & BerAKHLAK' },
     { id: 'cpns_koran', icon: '📰', name: 'Tes Koran', desc: 'Pauli / Kraepelin (60s)' },
     { id: 'cpns_figural', icon: '🧠', name: 'Psikotes & Figural', desc: 'Rotasi, Pola & Analitis' }
+  ],
+  level_toefl_ibt: [
+    { id: 'toefl_ibt_reading', icon: '📖', name: 'iBT Reading', desc: 'Academic Passages & Vocab' },
+    { id: 'toefl_ibt_listening', icon: '🎧', name: 'iBT Listening', desc: 'Lectures & Campus Audio' },
+    { id: 'toefl_ibt_speaking', icon: '🗣️', name: 'iBT Speaking Prep', desc: 'Independent & Integrated' },
+    { id: 'toefl_ibt_writing', icon: '✍️', name: 'iBT Writing Prep', desc: 'Discussion & Transitions' },
+    { id: 'toefl_ibt_vocab', icon: '📚', name: 'Academic Vocab', desc: 'High-Frequency iBT Words' },
+    { id: 'toefl_ibt_grammar', icon: '🧩', name: 'Complex Grammar', desc: 'Inversion & Subjunctive' }
+  ],
+  level_toefl_itp: [
+    { id: 'toefl_itp_listening', icon: '🎧', name: 'Sec 1: Listening', desc: 'Short Dialogues & Idioms' },
+    { id: 'toefl_itp_structure', icon: '🧩', name: 'Sec 2: Structure', desc: 'Sentence Completion' },
+    { id: 'toefl_itp_written', icon: '🔍', name: 'Written Expression', desc: 'Find the Error (A/B/C/D)' },
+    { id: 'toefl_itp_reading', icon: '📖', name: 'Sec 3: Reading', desc: 'Main Idea & Inference' },
+    { id: 'toefl_itp_vocab', icon: '📚', name: 'ITP Vocabulary', desc: 'Synonyms & Context' },
+    { id: 'toefl_itp_idioms', icon: '💬', name: 'Common Idioms', desc: 'Part A Expressions' }
+  ],
+  level_toefl_pbt: [
+    { id: 'toefl_pbt_listening', icon: '🎧', name: 'Listening Comp.', desc: 'Dialogues & Talks Audio' },
+    { id: 'toefl_pbt_structure', icon: '🧩', name: 'Structure', desc: 'Sentence Patterns' },
+    { id: 'toefl_pbt_written', icon: '🔍', name: 'Written Expression', desc: 'Error Identification' },
+    { id: 'toefl_pbt_reading', icon: '📖', name: 'Reading Comp.', desc: 'Academic Passages' },
+    { id: 'toefl_pbt_twe', icon: '✍️', name: 'TWE Essay Skills', desc: 'Thesis & Coherence' },
+    { id: 'toefl_pbt_grammar', icon: '📚', name: 'Grammar Drill', desc: 'Conditionals & Passive' }
+  ],
+  level_toefl_pred: [
+    { id: 'toefl_pred_full', icon: '🎯', name: 'Simulasi Campuran', desc: 'Mix Listening, Struct & Read' },
+    { id: 'toefl_pred_listening', icon: '🎧', name: 'Listening Pred.', desc: 'Short Dialogues Audio' },
+    { id: 'toefl_pred_structure', icon: '🧩', name: 'Structure Pred.', desc: 'High-Frequency Patterns' },
+    { id: 'toefl_pred_written', icon: '🔍', name: 'Error Analysis', desc: 'Spot the Error!' },
+    { id: 'toefl_pred_reading', icon: '📖', name: 'Reading Pred.', desc: 'Main Idea & Vocab' },
+    { id: 'toefl_pred_score', icon: '📊', name: 'Tips Skor 550+', desc: 'Strategi & Jebakan Umum' }
   ]
 };
 
@@ -137,7 +169,8 @@ function renderLevelDropdown() {
   const select = $('level-select');
   const active = storage.getActiveProfile();
   const kidsGroups = AGE_GROUPS.filter((g) => g.id.startsWith('age_'));
-  const schoolGroups = AGE_GROUPS.filter((g) => g.id.startsWith('level_'));
+  const schoolGroups = AGE_GROUPS.filter((g) => g.id.startsWith('level_') && !g.id.startsWith('level_toefl'));
+  const toeflGroups = AGE_GROUPS.filter((g) => g.id.startsWith('level_toefl'));
 
   const renderOpt = (g) => {
     const p = storage.state.profiles[g.id];
@@ -151,6 +184,9 @@ function renderLevelDropdown() {
     </optgroup>
     <optgroup label="🎓 Sekolah, Kuliah, Olimpiade & CPNS">
       ${schoolGroups.map(renderOpt).join('')}
+    </optgroup>
+    <optgroup label="🌍 TOEFL (iBT, ITP, PBT & Prediction)">
+      ${toeflGroups.map(renderOpt).join('')}
     </optgroup>
   `;
 }

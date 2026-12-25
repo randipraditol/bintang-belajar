@@ -1,5 +1,6 @@
 // Advanced Question Banks & Procedural Generators for:
-// level_sd, level_smp, level_sma, level_kuliah, level_olimpiade, and level_cpns
+// level_sd, level_smp, level_sma, level_kuliah, level_olimpiade, level_cpns, and TOEFL
+import { generateToeflQuestion } from './questions_toefl.js';
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -282,6 +283,11 @@ const OSN_ASTRO_BANK = [
 // ROUTER FOR ADVANCED LEVELS
 // ============================================================
 export function generateAdvancedQuestion(ageMode, subject) {
+  // TOEFL (iBT, ITP, PBT, Prediction)
+  if (ageMode.startsWith('level_toefl')) {
+    return generateToeflQuestion(ageMode, subject);
+  }
+
   // CPNS
   if (ageMode === 'level_cpns') {
     if (subject === 'cpns_twk') return fromBank(TWK_BANK);

@@ -16,6 +16,10 @@ class SoundEngine {
         voices.find((v) => v.lang.toLowerCase().startsWith('id')) ||
         voices.find((v) => v.lang.toLowerCase().includes('ind')) ||
         null;
+      this.enVoice =
+        voices.find((v) => v.lang.toLowerCase().startsWith('en-us')) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith('en')) ||
+        null;
     };
     loadVoices();
     window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -113,13 +117,14 @@ class SoundEngine {
     melody.forEach(([f, d, t]) => this._tone(f, d, 'triangle', t, 0.2));
   }
 
-  speak(text, { rate = 0.92, pitch = 1.12 } = {}) {
+  speak(text, { lang = 'id-ID', rate = 0.92, pitch = 1.12 } = {}) {
     if (this.muted || !this.voiceEnabled || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(String(text));
-      utter.lang = 'id-ID';
-      if (this.idVoice) utter.voice = this.idVoice;
+      utter.lang = lang;
+      if (lang.startsWith('en') && this.enVoice) utter.voice = this.enVoice;
+      else if (lang.startsWith('id') && this.idVoice) utter.voice = this.idVoice;
       utter.rate = rate;
       utter.pitch = pitch;
       window.speechSynthesis.speak(utter);

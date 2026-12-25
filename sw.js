@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bintang-belajar-v5';
+const CACHE_NAME = 'bintang-belajar-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './js/storage.js',
   './js/questions.js',
   './js/questions_advanced.js',
+  './js/questions_toefl.js',
   './js/games/quiz.js',
   './js/games/writing.js',
   './js/games/coding.js',
